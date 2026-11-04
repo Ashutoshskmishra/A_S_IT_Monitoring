@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enterprise Autonomous NOC</title>
+    <style>
+        body { background-color: #0b0f19; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        .top-nav-bar { display: flex; background: #111827; padding: 12px 20px; border-bottom: 1px solid #1f2937; gap: 10px; align-items: center; overflow-x: auto; }
+        .brand-logo { font-weight: bold; color: #38bdf8; font-size: 16px; margin-right: 15px; display: flex; align-items: center; gap: 8px; }
+        .nav-btn { background: transparent; color: #9ca3af; border: none; padding: 8px 16px; cursor: pointer; border-radius: 4px; font-size: 13px; font-weight: 500; transition: all 0.2s; white-space: nowrap; }
+        .nav-btn:hover { color: #ffffff; background: #1f2937; }
+        .nav-btn.active-tab { color: #34d399; background: #065f46; font-weight: bold; }
+        .main-container { padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: #111827; padding: 20px; border-radius: 8px; border: 1px solid #1f2937; margin-bottom: 20px; }
+        .brand-title { font-size: 22px; font-weight: bold; color: #38bdf8; }
+        .brand-subtitle { font-size: 12px; color: #9ca3af; }
+        .badge { background: #065f46; color: #34d399; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        .card { background: #111827; padding: 20px; border-radius: 8px; border: 1px solid #1f2937; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #1f2937; font-size: 13px; }
+        th { color: #9ca3af; }
+        .ip-link { color: #38bdf8; text-decoration: none; }
+        .ip-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav-bar">
+        <div class="brand-logo"><span style="background:#38bdf8; color:#0b0f19; padding:4px 8px; border-radius:4px;">A&S</span> NOC Dashboard</div>
+        <button onclick="switchTab('network')" id="btn-network" class="nav-btn active-tab">Network</button>
+        <button onclick="switchTab('servers')" id="btn-servers" class="nav-btn">Servers</button>
+        <button onclick="switchTab('virtualization')" id="btn-virtualization" class="nav-btn">Virtualization</button>
+        <button onclick="switchTab('alarms')" id="btn-alarms" class="nav-btn">Alarms</button>
+        <button onclick="switchTab('maps')" id="btn-maps" class="nav-btn">Maps</button>
+        <button onclick="switchTab('applications')" id="btn-applications" class="nav-btn">Applications</button>
+        <button onclick="switchTab('settings')" id="btn-settings" class="nav-btn">Settings</button>
+        <button onclick="switchTab('reports')" id="btn-reports" class="nav-btn">Reports</button>
+    </div>
+
+    <div class="main-container">
+        <!-- TAB 1: NETWORK -->
+        <div id="view-network" class="dashboard-view" style="display: block;">
+            <div class="header">
+                <div>
+                    <div class="brand-title">Enterprise Autonomous NOC</div>
+                    <div class="brand-subtitle">Ashutosh_Shravan // Multi-Tab Navigation v22.0</div>
+                </div>
+                <div class="badge">● Live Metrics Active</div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>📊 Multi-Gateway Aggregated Live Inventory</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>NODE NAME</th>
+                                <th>IP ADDRESS</th>
+                                <th>TYPE</th>
+                                <th>CPU / RAM</th>
+                                <th>LATENCY</th>
+                                <th>PACKET LOSS</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="node-table">
+                            <!-- Streamed data -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>🔔 System Event Logs</h3>
+                    <div style="background: #030712; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 12px; height: 180px; overflow-y: auto; color: #38bdf8; border: 1px solid #1f2937;">
+                        [13:20:00] Server online at port 8000.<br>
+                        [13:20:05] Connected to /api/stream-metrics successfully.<br>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OTHER TABS PLACEHOLDERS -->
+        <div id="view-servers" class="dashboard-view" style="display: none;"><div class="card"><h2>Servers View</h2></div></div>
+        <div id="view-virtualization" class="dashboard-view" style="display: none;"><div class="card"><h2>Virtualization View</h2></div></div>
+        <div id="view-alarms" class="dashboard-view" style="display: none;"><div class="card"><h2>Alarms View</h2></div></div>
+        <div id="view-maps" class="dashboard-view" style="display: none;"><div class="card"><h2>Maps View</h2></div></div>
+        <div id="view-applications" class="dashboard-view" style="display: none;"><div class="card"><h2>Applications View</h2></div></div>
+        <div id="view-settings" class="dashboard-view" style="display: none;"><div class="card"><h2>Settings View</h2></div></div>
+        <div id="view-reports" class="dashboard-view" style="display: none;"><div class="card"><h2>Reports View</h2></div></div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.dashboard-view').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active-tab'));
+            document.getElementById('view-' + tabName).style.display = 'block';
+            document.getElementById('btn-' + tabName).classList.add('active-tab');
+        }
+
+        // Correct endpoint matching backend route
+        const evtSource = new EventSource("/api/stream-metrics");
+        evtSource.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            let rows = "";
+            data.nodes.forEach(node => {
+                rows += `<tr>
+                    <td><b>${node.name}</b></td>
+                    <td><a href="#" class="ip-link">${node.ip}</a></td>
+                    <td>${node.type}</td>
+                    <td>CPU: ${node.cpu}% | RAM: ${node.ram}%</td>
+                    <td>${node.latency} ms</td>
+                    <td>${node.packet_loss}%</td>
+                    <td style="color: #34d399;">● Online</td>
+                </tr>`;
+            });
+            const tableElem = document.getElementById("node-table");
+            if (tableElem) tableElem.innerHTML = rows;
+        };
+    </script>
+</body>
+</html>

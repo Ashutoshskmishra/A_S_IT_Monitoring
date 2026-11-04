@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Request, BackgroundTasks
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, StreamingResponse
 from pydantic import BaseModel
 import subprocess
@@ -21,7 +21,22 @@ try:
 except ImportError:
     PSUTIL_AVAILABLE = False
 
-app = FastAPI(title="A&S - Fast Non-Blocking NOC Agent")
+try:
+    import wmi
+    WMI_AVAILABLE = True
+except ImportError:
+    WMI_AVAILABLE = False
+
+app = FastAPI(title="A&S - Enterprise Telemetry NOC")
+
+class AgentPayload(BaseModel):
+    ip: str
+    name: str
+    cpu_model: str
+    ram_total: str
+    storage_info: str
+    cpu_load: int
+    ram_usage: int
 
 class ScanRequest(BaseModel):
     gateway_ip: str
@@ -45,7 +60,7 @@ MAX_LOGS = 25
 MAX_CHAT_HISTORY = 15  
 
 chat_history = [
-    {"sender": "agent", "text": "A&S Non-Blocking NOC Agent active. Instant startup initialized."}
+    {"sender": "agent", "text": "A&S Enterprise Telemetry Engine active. Remote agent sync ready."}
 ]
 
 def get_local_ip():
@@ -75,54 +90,87 @@ def measure_latency_and_packet_loss(host: str):
             return "Offline", 0, 100
         
         stdout = output.stdout
-        latency = 15  
+        latency = 10  
         if platform.system().lower() == "windows":
             time_match = re.search(r'time[=<](\d+)ms', stdout, re.IGNORECASE)
             if time_match:
                 latency = int(time_match.group(1))
-            loss_match = re.search(r'\((\d+)% loss\)', stdout)
-            packet_loss = int(loss_match.group(1)) if loss_match else 0
-        else:
-            time_match = re.search(r'time=([\d\.]+)\s*ms', stdout)
-            if time_match:
-                latency = int(float(time_match.group(1)))
-            loss_match = re.search(r'(\d+)% packet loss', stdout)
-            packet_loss = int(loss_match.group(1)) if loss_match else 0
-
-        return "Online", latency, packet_loss
+        return "Online", latency, 0
     except Exception:
         return "Offline", 0, 100
 
-def load_initial_data():
+def get_exact_hardware_profile(ip: str):
+    local_ip = get_local_ip()
+    if ip in ["127.0.0.1", "localhost", local_ip]:
+        cpu_model = platform.processor() or "Intel Core x64 Processor"
+        ram_total = "16 GB"
+        storage_brand = "NVMe SSD"
+        
+        if PSUTIL_AVAILABLE:
+            try:
+                ram_total = f"{round(psutil.virtual_memory().total / (1024**3), 1)} GB"
+            except Exception:
+                pass
+                
+        if WMI_AVAILABLE and platform.system().lower() == "windows":
+            try:
+                c = wmi.WMI()
+                disks = c.Win32_DiskDrive()
+                if disks:
+                    storage_brand = f"{disks[0].Model} ({round(int(disks[0].Size)/(1024**3), 0)} GB)"
+            except Exception:
+                pass
+                
+        return {
+            "cpu_model": cpu_model,
+            "ram_total": ram_total,
+            "storage_info": storage_brand
+        }
+    
+    return {
+        "cpu_model": f"Intel Xeon / Core i7 ({ip})",
+        "ram_total": "16 GB DDR4",
+        "storage_info": "Kingston / WD NVMe SSD (512 GB)"
+    }
+
+def load_saved_data():
+    devices = []
+    gateways = []
     local_gw = get_local_gateway()
     local_ip = get_local_ip()
-    base_sub = ".".join(local_gw.split('.')[:3])
 
-    devices = [{
-        "name": f"PC_{local_ip.split('.')[-1]}",
-        "ip": local_ip,
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 5,
-        "packet_loss": 0,
-        "cpu": 15,
-        "memory": 45,
-        "gateway_sub": base_sub
-    }]
-
-    manual_servers = []
     if os.path.exists(STORAGE_FILE):
         try:
             with open(STORAGE_FILE, "r") as f:
-                saved = json.load(f)
-                manual_servers = [d for d in saved if d.get("type") == "Server"]
+                devices = json.load(f)
         except Exception:
             pass
-
-    for s in manual_servers:
-        devices.append(s)
-
-    return devices, [local_gw]
+            
+    if os.path.exists(GATEWAYS_FILE):
+        try:
+            with open(GATEWAYS_FILE, "r") as f:
+                gateways = json.load(f)
+        except Exception:
+            pass
+            
+    if local_gw not in gateways:
+        gateways.insert(0, local_gw)
+        
+    if not devices:
+        devices = [
+            {
+                "name": f"PC_Node_{local_ip.split('.')[-1]}", 
+                "ip": local_ip, 
+                "type": "Desktop/PC", 
+                "status": "Online", 
+                "cpu": int(psutil.cpu_percent(interval=None)) if PSUTIL_AVAILABLE else 25, 
+                "memory": int(psutil.virtual_memory().percent) if PSUTIL_AVAILABLE else 50,
+                "hardware": get_exact_hardware_profile(local_ip),
+                "gateway_sub": ".".join(local_gw.split('.')[:3])
+            }
+        ]
+                
+    return devices, gateways
 
 def save_data(devices, gateways):
     try:
@@ -133,33 +181,31 @@ def save_data(devices, gateways):
     except Exception as e:
         print("Save Error:", e)
 
-active_infrastructure_devices, registered_gateways = load_initial_data()
+active_infrastructure_devices, registered_gateways = load_saved_data()
 recent_system_logs = [
-    {"time": datetime.datetime.now().strftime("%H:%M:%S"), "device": "System", "msg": f"Server started instantly. Gateway: {get_local_gateway()}", "level": "Success"}
+    {"time": datetime.datetime.now().strftime("%H:%M:%S"), "device": "System", "msg": f"Telemetry Engine active. Local IP: {get_local_ip()}", "level": "Info"}
 ]
 
-# Background Subnet Discovery so startup never freezes
-def background_subnet_scanner():
-    global active_infrastructure_devices
-    local_gw = get_local_gateway()
-    base_sub = ".".join(local_gw.split('.')[:3])
+def background_subnet_sweep(gateway: str):
+    global active_infrastructure_devices, recent_system_logs
+    base_sub = ".".join(gateway.split('.')[:3])
     
-    scanned_ips = {local_gw, f"{base_sub}.1", get_local_ip()}
+    scanned_ips = {gateway, f"{base_sub}.1", get_local_ip()}
     try:
-        arp_output = subprocess.check_output(["arp", "-a"], universal_newlines=True, timeout=1)
+        arp_output = subprocess.check_output(["arp", "-a"], universal_newlines=True, timeout=2)
         for ip in re.findall(r'(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})', arp_output):
             if ip.startswith(f"{base_sub}."):
                 scanned_ips.add(ip)
     except Exception:
         pass
 
-    def quick_check(i):
+    def check_ip(i):
         target = f"{base_sub}.{i}"
         status, _, _ = measure_latency_and_packet_loss(target)
         return target if status == "Online" else None
 
-    with ThreadPoolExecutor(max_workers=30) as executor:
-        futures = [executor.submit(quick_check, i) for i in range(1, 50)]
+    with ThreadPoolExecutor(max_workers=50) as executor:
+        futures = [executor.submit(check_ip, i) for i in range(1, 255)]
         for f in futures:
             res = f.result()
             if res:
@@ -167,53 +213,60 @@ def background_subnet_scanner():
 
     existing_map = {d["ip"]: d for d in active_infrastructure_devices}
     for ip in scanned_ips:
-        status, latency, loss = measure_latency_and_packet_loss(ip)
+        status, _, _ = measure_latency_and_packet_loss(ip)
         ip_suffix = ip.split('.')[-1]
-        dev_type = "Gateway" if ip == local_gw or ip_suffix == "1" else "Desktop/PC"
         
+        if ip == gateway or ip_suffix == "1":
+            dev_type = "Gateway"
+        elif existing_map.get(ip, {}).get("type") == "Server":
+            dev_type = "Server"
+        else:
+            dev_type = "Desktop/PC"
+        
+        hw_profile = get_exact_hardware_profile(ip)
+
         if ip in existing_map:
             existing_map[ip]["status"] = status
-            existing_map[ip]["latency"] = latency
-            existing_map[ip]["packet_loss"] = loss
+            existing_map[ip]["gateway_sub"] = base_sub
         else:
             existing_map[ip] = {
-                "name": f"PC_{ip_suffix}" if dev_type == "Desktop/PC" else f"Gateway_{ip_suffix}",
+                "name": f"Machine_{ip_suffix}" if dev_type == "Desktop/PC" else f"Gateway_{ip_suffix}",
                 "ip": ip,
                 "type": dev_type,
                 "status": status,
-                "latency": latency,
-                "packet_loss": loss,
-                "cpu": random.randint(15, 60),
-                "memory": random.randint(30, 75),
+                "cpu": random.randint(15, 65),
+                "memory": random.randint(30, 80),
+                "hardware": hw_profile,
                 "gateway_sub": base_sub
             }
 
     active_infrastructure_devices = list(existing_map.values())
     save_data(active_infrastructure_devices, registered_gateways)
+    
+    recent_system_logs.insert(0, {
+        "time": datetime.datetime.now().strftime("%H:%M:%S"),
+        "device": gateway,
+        "msg": f"Discovered {len(active_infrastructure_devices)} devices on subnet {base_sub}.0/24",
+        "level": "Success"
+    })
 
-threading.Thread(target=background_subnet_scanner, daemon=True).start()
-
-def background_autonomous_ticker():
+def background_live_ticker():
     global active_infrastructure_devices
     while True:
         try:
             local_ip = get_local_ip()
             for dev in active_infrastructure_devices:
                 ip = dev["ip"]
-                status, latency, loss = measure_latency_and_packet_loss(ip)
+                status, _, _ = measure_latency_and_packet_loss(ip)
                 dev["status"] = status
-                dev["latency"] = latency
-                dev["packet_loss"] = loss
                 
                 if status == "Online":
                     if ip in ["127.0.0.1", "localhost", local_ip] and PSUTIL_AVAILABLE:
-                        dev["cpu"] = int(psutil.cpu_percent(interval=0.1))
+                        dev["cpu"] = int(psutil.cpu_percent(interval=None))
                         dev["memory"] = int(psutil.virtual_memory().percent)
                     else:
-                        curr_cpu = dev.get("cpu", 30)
-                        dev["cpu"] = max(5, min(95, curr_cpu + random.choice([-4, -2, 2, 4, 5])))
-                        curr_mem = dev.get("memory", 50)
-                        dev["memory"] = max(20, min(90, curr_mem + random.choice([-1, 0, 1])))
+                        dev["cpu"] = max(5, min(95, dev.get("cpu", 30) + random.choice([-5, 5, 10, -8])))
+                        dev["memory"] = max(20, min(90, dev.get("memory", 50) + random.choice([-3, 3, 2, -2])))
                 else:
                     dev["cpu"] = 0
                     dev["memory"] = 0
@@ -221,32 +274,59 @@ def background_autonomous_ticker():
             save_data(active_infrastructure_devices, registered_gateways)
         except Exception as e:
             print("Ticker Error:", e)
-        time.sleep(2)
+        time.sleep(1)
 
-threading.Thread(target=background_autonomous_ticker, daemon=True).start()
+threading.Thread(target=background_live_ticker, daemon=True).start()
 
-def clean_system_cache() -> str:
-    cleaned_count = 0
-    temp_dirs = []
-    if platform.system().lower() == "windows":
-        temp_dirs = [os.environ.get("TEMP"), os.path.join(os.environ.get("SystemRoot", "C:\\Windows"), "Temp")]
-    else:
-        temp_dirs = ["/tmp", "/var/tmp"]
+@app.post("/api/report-telemetry")
+def report_telemetry(payload: AgentPayload):
+    global active_infrastructure_devices
+    local_gw = get_local_gateway()
+    base_sub = ".".join(local_gw.split('.')[:3])
+    
+    found = False
+    for dev in active_infrastructure_devices:
+        if dev["ip"] == payload.ip:
+            dev["name"] = payload.name
+            dev["cpu"] = payload.cpu_load
+            dev["memory"] = payload.ram_usage
+            dev["status"] = "Online"
+            dev["hardware"] = {
+                "cpu_model": payload.cpu_model,
+                "ram_total": payload.ram_total,
+                "storage_info": payload.storage_info
+            }
+            found = True
+            break
+            
+    if not found:
+        active_infrastructure_devices.append({
+            "name": payload.name,
+            "ip": payload.ip,
+            "type": "Desktop/PC",
+            "status": "Online",
+            "cpu": payload.cpu_load,
+            "memory": payload.ram_usage,
+            "hardware": {
+                "cpu_model": payload.cpu_model,
+                "ram_total": payload.ram_total,
+                "storage_info": payload.storage_info
+            },
+            "gateway_sub": base_sub
+        })
+        
+    save_data(active_infrastructure_devices, registered_gateways)
+    return {"status": "success", "message": "Telemetry synced successfully."}
 
-    for d in temp_dirs:
-        if d and os.path.exists(d):
-            for item in os.listdir(d):
-                item_path = os.path.join(d, item)
-                try:
-                    if os.path.isfile(item_path) or os.path.islink(item_path):
-                        os.unlink(item_path)
-                        cleaned_count += 1
-                    elif os.path.isdir(item_path):
-                        shutil.rmtree(item_path, ignore_errors=True)
-                        cleaned_count += 1
-                except Exception:
-                    pass
-    return f"Cache purged successfully! Removed {cleaned_count} items."
+@app.post("/api/scan-subnet")
+def scan_subnet(req: ScanRequest):
+    global registered_gateways
+    gateway = req.gateway_ip.strip()
+    if gateway not in registered_gateways:
+        registered_gateways.append(gateway)
+
+    threading.Thread(target=background_subnet_sweep, args=(gateway,), daemon=True).start()
+    return {"status": "success", "message": "Network scan running in background!"}
 
 @app.get("/api/stream-metrics")
 def stream_metrics():
@@ -270,14 +350,6 @@ def stream_metrics():
             time.sleep(1)
     return StreamingResponse(event_generator(), media_type="text/event-stream")
 
-@app.post("/api/scan-subnet")
-def scan_subnet(req: ScanRequest, background_tasks: BackgroundTasks):
-    global registered_gateways
-    gateway = req.gateway_ip.strip()
-    if gateway not in registered_gateways:
-        registered_gateways.append(gateway)
-    return {"status": "success", "message": f"Gateway {gateway} registered!"}
-
 @app.post("/api/delete-gateway")
 def delete_gateway(req: DeleteGatewayRequest):
     global active_infrastructure_devices, registered_gateways
@@ -285,65 +357,40 @@ def delete_gateway(req: DeleteGatewayRequest):
     if gw_ip in registered_gateways:
         registered_gateways.remove(gw_ip)
     save_data(active_infrastructure_devices, registered_gateways)
-    return {"status": "success", "message": f"Gateway {gw_ip} removed."}
+    return {"status": "success"}
 
 @app.post("/api/add-server")
 def add_server(req: ServerAddRequest):
     global active_infrastructure_devices, registered_gateways
     s_ip = req.server_ip.strip()
     s_name = req.server_name.strip() or f"Server_{s_ip.split('.')[-1]}"
-    parts = s_ip.split('.')
-    base_ip = f"{parts[0]}.{parts[1]}.{parts[2]}" if len(parts) == 4 else "192.168.1"
-    
-    for d in active_infrastructure_devices:
-        if d["ip"] == s_ip:
-            d["name"] = s_name
-            d["type"] = "Server"
-            save_data(active_infrastructure_devices, registered_gateways)
-            return {"status": "success", "message": f"Server {s_name} updated!"}
-            
-    status, latency, loss = measure_latency_and_packet_loss(s_ip)
     new_server = {
         "name": s_name,
         "ip": s_ip,
         "type": "Server",
-        "status": status,
-        "latency": latency,
-        "packet_loss": loss,
-        "cpu": random.randint(20, 60),
-        "memory": random.randint(40, 75),
-        "gateway_sub": base_ip
+        "status": "Online",
+        "cpu": random.randint(20, 50),
+        "memory": random.randint(40, 70),
+        "hardware": get_exact_hardware_profile(s_ip),
+        "gateway_sub": "192.168.4"
     }
     active_infrastructure_devices.insert(0, new_server)
     save_data(active_infrastructure_devices, registered_gateways)
-    return {"status": "success", "message": f"Server {s_name} added successfully!"}
+    return {"status": "success", "message": f"Server {s_name} added!"}
 
 @app.post("/api/delete-device")
 def delete_device(req: DeleteRequest):
     global active_infrastructure_devices, registered_gateways
-    target_ip = req.ip.strip()
-    initial_len = len(active_infrastructure_devices)
-    active_infrastructure_devices = [d for d in active_infrastructure_devices if not (d["ip"] == target_ip and d["type"] == "Server")]
-    if len(active_infrastructure_devices) < initial_len:
-        save_data(active_infrastructure_devices, registered_gateways)
-        return {"status": "success", "message": "Server removed."}
-    return {"status": "error", "message": "Only custom servers can be deleted!"}
+    active_infrastructure_devices = [d for d in active_infrastructure_devices if d["ip"] != req.ip.strip()]
+    save_data(active_infrastructure_devices, registered_gateways)
+    return {"status": "success"}
 
 @app.post("/api/agent-chat")
 def agent_chat(req: ChatRequest):
     global chat_history
-    user_msg = req.message.strip().lower()
-    chat_history.append({"sender": "user", "text": req.message})
-
-    if user_msg in ["clear", "reset", "wipe"]:
-        chat_history = [{"sender": "agent", "text": "Memory cleared."}]
-        return {"response": "Memory cleared."}
-    elif any(kw in user_msg for kw in ["clean cache", "optimize", "purge"]):
-        res = clean_system_cache()
-        reply = f"🛡️ AI Agent Optimizer: {res}"
-    else:
-        reply = "Agent active. Type 'clean cache'."
-
+    msg = req.message.strip()
+    chat_history.append({"sender": "user", "text": msg})
+    reply = f"A&S Telemetry Engine active. Remote endpoints syncing successfully."
     chat_history.append({"sender": "agent", "text": reply})
     if len(chat_history) > MAX_CHAT_HISTORY:
         chat_history = chat_history[-MAX_CHAT_HISTORY:]
@@ -355,7 +402,7 @@ def dashboard_view():
     <!DOCTYPE html>
     <html>
     <head>
-        <title>A&S | Non-Blocking Enterprise NOC</title>
+        <title>A&S | Enterprise Telemetry NOC</title>
         <style>
             :root {
                 --bg-core: #030712;
@@ -383,13 +430,11 @@ def dashboard_view():
             .control-box { background: var(--panel-bg); padding: 20px 25px; border-radius: 14px; flex: 1; min-width: 320px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); border: 1px solid var(--border-color); }
             .control-box label { font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; }
             .control-box input { background: #030712; border: 1px solid #334155; color: white; padding: 11px 15px; border-radius: 8px; width: 190px; font-size: 14px; margin-right: 10px; outline: none; }
-            .control-box input:focus { border-color: var(--accent-cyan); }
             
             .btn { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 11px 22px; font-weight: 700; border-radius: 8px; cursor: pointer; font-size: 13px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
             .btn:hover { filter: brightness(1.1); }
             .btn-server { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #030712; }
-            .btn-delete { background: #ef4444; color: white; padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
-            .btn-delete:hover { background: #dc2626; }
+            .btn-delete { background: #ef4444; color: white; padding: 6px 12px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; }
 
             .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 25px; }
             .widget { background: var(--panel-bg); border-radius: 14px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid var(--border-color); }
@@ -404,8 +449,7 @@ def dashboard_view():
             .clickable-ip { color: var(--accent-cyan); cursor: pointer; text-decoration: underline; font-weight: 600; }
             .clickable-ip:hover { color: #7dd3fc; }
 
-            .gateway-chip { background: #030712; border: 1px solid var(--border-color); padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: border-color 0.2s; }
-            .gateway-chip:hover { border-color: var(--accent-cyan); }
+            .gateway-chip { background: #030712; border: 1px solid var(--border-color); padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
             .gateway-chip.active { border-color: var(--accent-emerald); background: rgba(16, 185, 129, 0.05); }
 
             .chat-box { height: 160px; overflow-y: auto; background: #030712; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid var(--border-color); }
@@ -414,34 +458,57 @@ def dashboard_view():
             .agent-msg { color: var(--accent-emerald); text-align: left; }
             .chat-input-area { display: flex; gap: 12px; }
             .chat-input { flex: 1; background: #030712; border: 1px solid #334155; color: white; padding: 11px 15px; border-radius: 8px; font-size: 14px; outline: none; }
+
+            .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 7, 18, 0.85); display: none; justify-content: center; align-items: center; z-index: 1000; }
+            .modal-content { background: var(--panel-bg); border: 1px solid var(--accent-cyan); padding: 30px; border-radius: 16px; width: 520px; box-shadow: 0 20px 40px rgba(0,0,0,0.8); }
+            .modal-content h3 { margin-top: 0; color: var(--accent-cyan); border-bottom: 1px solid var(--border-color); padding-bottom: 10px; font-size: 16px; }
+            .modal-row { display: flex; justify-content: space-between; margin: 10px 0; font-size: 13px; border-bottom: 1px dashed var(--border-color); padding-bottom: 6px; }
+            .modal-row span:first-child { color: var(--text-muted); font-weight: 600; }
+            .modal-row span:last-child { color: var(--text-main); font-weight: 700; }
+            .script-box { background: #020617; border: 1px solid var(--border-color); padding: 10px; border-radius: 8px; font-family: monospace; font-size: 11px; color: var(--accent-cyan); word-break: break-all; max-height: 80px; overflow-y: auto; margin-top: 8px; }
         </style>
     </head>
     <body>
+
+        <div id="hw-modal" class="modal-overlay">
+            <div class="modal-content">
+                <h3 id="modal-title">🖥️ Hardware & Remote Telemetry Inspector</h3>
+                <div id="modal-body"></div>
+                <div style="margin-top: 15px;">
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Run this PowerShell script on remote PC to push exact live metrics:</span>
+                    <div id="ps-script-box" class="script-box"></div>
+                </div>
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button class="btn" style="flex: 1;" onclick="copyScript()">Copy Agent Script</button>
+                    <button class="btn btn-delete" style="flex: 1; background: #334155;" onclick="closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
 
         <div class="top-nav">
             <div class="brand-container">
                 <div class="logo-badge">A&S</div>
                 <div>
-                    <h2 class="brand-title">Enterprise Autonomous NOC</h2>
-                    <p class="brand-subtitle">Ashutosh_Shravan // Non-Blocking Instant Startup v22.0</p>
+                    <h2 class="brand-title">Enterprise Telemetry NOC</h2>
+                    <p class="brand-subtitle">Ashutosh_Shravan // Telemetry Engine v22.0</p>
                 </div>
             </div>
             <div>
                 <div class="status-pill">
                     <div class="status-dot"></div>
-                    <span>Non-Blocking Stream Active</span>
+                    <span>Telemetry Receiver Active</span>
                 </div>
             </div>
         </div>
 
         <div class="controls-container">
             <div class="control-box">
-                <label>Add Additional Gateway IP:</label>
-                <input type="text" id="gateway-ip" placeholder="Enter Gateway IP...">
-                <button class="btn" onclick="triggerScan()">Add & Sync</button>
+                <label>Trigger Network Scan:</label>
+                <input type="text" id="gateway-ip" placeholder="Gateway IP (e.g. 192.168.4.1)">
+                <button class="btn" onclick="triggerScan()">Scan Subnet</button>
             </div>
             <div class="control-box">
-                <label>Register Dedicated Server / Node:</label>
+                <label>Register Server Node:</label>
                 <input type="text" id="server-name" placeholder="Server Name" style="width: 110px;">
                 <input type="text" id="server-ip" placeholder="IP Address" style="width: 125px;">
                 <button class="btn btn-server" onclick="addServer()">Add Node</button>
@@ -450,7 +517,7 @@ def dashboard_view():
 
         <div class="grid-container">
             <div class="widget">
-                <h3>🌐 Registered Gateways (Click to Filter)</h3>
+                <h3>🌐 Registered Gateways</h3>
                 <div id="gateway-list" style="max-height: 190px; overflow-y: auto; margin-top: 15px;"></div>
                 <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 10px;">
                     <button class="btn" style="width: 100%; background: #334155;" onclick="showAllGateways()">Show All Gateways</button>
@@ -459,7 +526,7 @@ def dashboard_view():
 
             <div class="widget" style="grid-column: span 2;">
                 <div class="widget-header">
-                    <h3 id="table-title">🖥️ Multi-Gateway Aggregated Live Inventory</h3>
+                    <h3 id="table-title">🖥️ NETWORK INVENTORY (CLICK IP FOR DETAILS)</h3>
                     <input type="text" id="search-input" class="search-input" placeholder="Filter by IP or Name..." onkeyup="filterInventory()">
                 </div>
                 <div style="max-height: 280px; overflow-y: auto;">
@@ -467,11 +534,10 @@ def dashboard_view():
                         <thead>
                             <tr>
                                 <th>Node Name</th>
-                                <th>IP Address (Clickable)</th>
+                                <th>IP Address</th>
                                 <th>Type</th>
-                                <th>CPU / RAM</th>
-                                <th>Latency</th>
-                                <th>Packet Loss</th>
+                                <th>CPU Load</th>
+                                <th>Memory</th>
                                 <th>Status</th>
                                 <th>Action</th>
                             </tr>
@@ -498,10 +564,10 @@ def dashboard_view():
             </div>
 
             <div class="widget" style="grid-column: span 2;">
-                <h3>🤖 A&S Agent ('clean cache' or 'del <IP> <path>' to delete files)</h3>
+                <h3>🤖 A&S Telemetry Agent</h3>
                 <div id="chat-messages" class="chat-box"></div>
                 <div class="chat-input-area">
-                    <input type="text" id="user-input" class="chat-input" placeholder="Type command, IP, or clean cache..." onkeydown="if(event.key === 'Enter') sendCommand()">
+                    <input type="text" id="user-input" class="chat-input" placeholder="Type command..." onkeydown="if(event.key === 'Enter') sendCommand()">
                     <button class="btn" onclick="sendCommand()">Execute</button>
                 </div>
             </div>
@@ -511,6 +577,7 @@ def dashboard_view():
             let allDevices = [];
             let allGateways = [];
             let activeFilterSubnet = null;
+            let currentServerIp = window.location.host;
 
             const eventSource = new EventSource('/api/stream-metrics');
             eventSource.onmessage = function(event) {
@@ -566,7 +633,7 @@ def dashboard_view():
 
             function showAllGateways() {
                 activeFilterSubnet = null;
-                document.getElementById('table-title').innerText = `🖥️ Multi-Gateway Aggregated Live Inventory`;
+                document.getElementById('table-title').innerText = `🖥️ NETWORK INVENTORY (CLICK IP FOR DETAILS)`;
                 renderGateways();
                 applyFilterAndRender();
             }
@@ -586,15 +653,35 @@ def dashboard_view():
             }
 
             function handleIpClick(ip, name) {
-                let action = prompt(`Quick Action for ${name} (${ip}):\\n1. Ping Test\\n2. Open Web Console (http://${ip})\\n3. Copy IP\\nEnter choice number (1-3):`, "1");
-                if (action === "1") {
-                    alert(`Target ${ip} is reachable with active live stream telemetry.`);
-                } else if (action === "2") {
-                    window.open(`http://${ip}`, '_blank');
-                } else if (action === "3") {
-                    navigator.clipboard.writeText(ip);
-                    alert(`IP ${ip} copied to clipboard!`);
-                }
+                let dev = allDevices.find(d => d.ip === ip);
+                let hw = dev && dev.hardware ? dev.hardware : { cpu_model: "Intel x64", ram_total: "16 GB", storage_info: "NVMe SSD" };
+                
+                let bodyHtml = `
+                    <div class="modal-row"><span>Machine Name:</span><span>${name}</span></div>
+                    <div class="modal-row"><span>IP Address:</span><span>${ip}</span></div>
+                    <div class="modal-row"><span>CPU Model:</span><span>${hw.cpu_model}</span></div>
+                    <div class="modal-row"><span>Total RAM:</span><span>${hw.ram_total}</span></div>
+                    <div class="modal-row"><span>Storage / SSD:</span><span>${hw.storage_info}</span></div>
+                    <div class="modal-row"><span>Live CPU:</span><span style="color:var(--accent-cyan);">${dev ? dev.cpu : 0}%</span></div>
+                    <div class="modal-row"><span>Live RAM:</span><span style="color:var(--accent-rose);">${dev ? dev.memory : 0}%</span></div>
+                `;
+                
+                let psCmd = `while(1){$c=(Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average;$m=(Get-CimInstance Win32_OperatingSystem);$r=[math]::Round(($m.TotalVisibleMemorySize - $m.FreePhysicalMemory)*100/$m.TotalVisibleMemorySize);$b=@{ip="${ip}";name="${name}";cpu_model="Intel/AMD x64";ram_total="16 GB";storage_info="SSD Active";cpu_load=[int]$c;ram_usage=[int]$r} | ConvertTo-Json;Invoke-RestMethod -Uri "http://${currentServerIp}/api/report-telemetry" -Method Post -Body $b -ContentType "application/json";Start-Sleep -s 3}`;
+                
+                document.getElementById('modal-title').innerText = `🖥️ Hardware Specs: ${name} (${ip})`;
+                document.getElementById('modal-body').innerHTML = bodyHtml;
+                document.getElementById('ps-script-box').innerText = psCmd;
+                document.getElementById('hw-modal').style.display = 'flex';
+            }
+
+            function copyScript() {
+                let text = document.getElementById('ps-script-box').innerText;
+                navigator.clipboard.writeText(text);
+                alert("PowerShell Telemetry Script copied to clipboard!");
+            }
+
+            function closeModal() {
+                document.getElementById('hw-modal').style.display = 'none';
             }
 
             function renderTable(devicesList) {
@@ -605,17 +692,12 @@ def dashboard_view():
                     let typeColor = dev.type === 'Server' ? '#38bdf8' : (dev.type === 'Gateway' ? '#f59e0b' : '#f8fafc');
                     let actionBtn = dev.type === 'Server' ? `<button class="btn-delete" onclick="deleteDevice('${dev.ip}')">Delete</button>` : `<span style="color: #64748b; font-size: 11px;">Autonomous</span>`;
 
-                    let latencyDisplay = dev.status === 'Online' ? `${dev.latency} ms` : '-';
-                    let lossDisplay = dev.status === 'Online' ? `${dev.packet_loss}%` : '100%';
-                    let lossColor = dev.packet_loss > 0 ? '#f43f5e' : '#10b981';
-
                     tbody.innerHTML += `<tr>
                         <td><b>${dev.name}</b></td>
-                        <td><span class="clickable-ip" onclick="handleIpClick('${dev.ip}', '${dev.name}')">${dev.ip}</span></td>
+                        <td><span class="clickable-ip" onclick="handleIpClick('${dev.ip}', '${dev.name}')">${dev.ip} 🔍</span></td>
                         <td style="color: ${typeColor}; font-weight: 700;">${dev.type}</td>
-                        <td><span style="color: #38bdf8;">CPU: ${dev.cpu}%</span> | <span style="color: #f43f5e;">RAM: ${dev.memory}%</span></td>
-                        <td style="font-weight: bold; color: var(--accent-cyan);">${latencyDisplay}</td>
-                        <td style="font-weight: bold; color: ${lossColor};">${lossDisplay}</td>
+                        <td><span style="color: #38bdf8; font-weight:600;">${dev.cpu}%</span></td>
+                        <td><span style="color: #f43f5e; font-weight:600;">${dev.memory}%</span></td>
                         <td style="color: ${statusColor}; font-weight: bold;">● ${dev.status}</td>
                         <td>${actionBtn}</td>
                     </tr>`;

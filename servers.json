@@ -6,475 +6,1890 @@
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 11,
-        "memory": 68,
-        "gateway_sub": "192.168.4"
+        "cpu": 27,
+        "memory": 48,
+        "performance": "Optimal (High Performance)",
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+            "ram_total": "31.9 GB",
+            "storage_info": "Local SSD (237.7 GB)",
+            "status": "success"
+        }
     },
     {
-        "name": "PC_242",
-        "ip": "192.168.4.242",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 89,
-        "memory": 78,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_252",
-        "ip": "192.168.4.252",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 68,
-        "memory": 20,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_99",
-        "ip": "192.168.4.99",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 90,
-        "memory": 75,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_78",
-        "ip": "192.168.4.78",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 6,
-        "packet_loss": 0,
-        "cpu": 89,
-        "memory": 86,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_225",
-        "ip": "192.168.4.225",
+        "name": "Machine_49",
+        "ip": "192.168.4.49",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
         "cpu": 87,
-        "memory": 42,
-        "gateway_sub": "192.168.4"
+        "memory": 32,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.49)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_51",
-        "ip": "192.168.4.51",
+        "name": "Machine_228",
+        "ip": "192.168.4.228",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 89,
-        "memory": 21,
-        "gateway_sub": "192.168.4"
+        "cpu": 37,
+        "memory": 45,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.228)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_200",
-        "ip": "192.168.4.200",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 12,
-        "memory": 20,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_37",
-        "ip": "192.168.4.37",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 25,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_18",
-        "ip": "192.168.4.18",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 63,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_79",
-        "ip": "192.168.4.79",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 29,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_11",
-        "ip": "192.168.4.11",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 66,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_199",
-        "ip": "192.168.4.199",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 57,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_162",
-        "ip": "192.168.4.162",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 42,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_112",
-        "ip": "192.168.4.112",
+        "name": "Machine_153",
+        "ip": "192.168.4.153",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 2,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 49,
-        "gateway_sub": "192.168.4"
+        "cpu": 56,
+        "memory": 43,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.153)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_128",
-        "ip": "192.168.4.128",
+        "name": "Machine_208",
+        "ip": "192.168.4.208",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 79,
+        "memory": 66,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.208)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_227",
+        "ip": "192.168.4.227",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
         "cpu": 95,
-        "memory": 32,
-        "gateway_sub": "192.168.4"
+        "memory": 27,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.227)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_212",
-        "ip": "192.168.4.212",
+        "name": "Machine_203",
+        "ip": "192.168.4.203",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 83,
-        "memory": 71,
-        "gateway_sub": "192.168.4"
+        "cpu": 95,
+        "memory": 20,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.203)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_113",
+        "name": "Machine_71",
+        "ip": "192.168.4.71",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 67,
+        "memory": 25,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.71)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_26",
+        "ip": "192.168.4.26",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 69,
+        "memory": 37,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.26)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_110",
+        "ip": "192.168.4.110",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 87,
+        "memory": 43,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.110)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_97",
+        "ip": "192.168.4.97",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 76,
+        "memory": 63,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.97)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_214",
+        "ip": "192.168.4.214",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 220,
+        "packet_loss": 0,
+        "cpu": 57,
+        "memory": 31,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.214)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_114",
+        "ip": "192.168.4.114",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 73,
+        "memory": 79,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.114)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_248",
+        "ip": "192.168.4.248",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 10,
+        "memory": 69,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.248)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_112",
+        "ip": "192.168.4.112",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 3,
+        "packet_loss": 0,
+        "cpu": 59,
+        "memory": 53,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.112)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_113",
         "ip": "192.168.4.113",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 93,
-        "memory": 54,
-        "gateway_sub": "192.168.4"
+        "cpu": 74,
+        "memory": 30,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.113)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_160",
+        "name": "Machine_143",
+        "ip": "192.168.4.143",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 82,
+        "memory": 61,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.143)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_225",
+        "ip": "192.168.4.225",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 92,
+        "memory": 50,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.225)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_139",
+        "ip": "192.168.4.139",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 14,
+        "memory": 22,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.139)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_224",
+        "ip": "192.168.4.224",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.224)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_216",
+        "ip": "192.168.4.216",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 29,
+        "memory": 50,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.216)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_111",
+        "ip": "192.168.4.111",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 90,
+        "memory": 81,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.111)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_75",
+        "ip": "192.168.4.75",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 87,
+        "memory": 27,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.75)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_90",
+        "ip": "192.168.4.90",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 82,
+        "memory": 61,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.90)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_94",
+        "ip": "192.168.4.94",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 84,
+        "memory": 60,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.94)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_46",
+        "ip": "192.168.4.46",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 95,
+        "memory": 27,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.46)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_12",
+        "ip": "192.168.4.12",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 38,
+        "memory": 23,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.12)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_13",
+        "ip": "192.168.4.13",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 81,
+        "memory": 70,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.13)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_50",
+        "ip": "192.168.4.50",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 2,
+        "packet_loss": 0,
+        "cpu": 95,
+        "memory": 35,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.50)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_212",
+        "ip": "192.168.4.212",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 95,
+        "memory": 76,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.212)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_160",
         "ip": "192.168.4.160",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 36,
-        "gateway_sub": "192.168.4"
+        "cpu": 65,
+        "memory": 74,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.160)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_7",
-        "ip": "192.168.4.7",
+        "name": "Machine_213",
+        "ip": "192.168.4.213",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 30,
-        "gateway_sub": "192.168.4"
+        "cpu": 66,
+        "memory": 74,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.213)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_191",
-        "ip": "192.168.4.191",
+        "name": "Machine_234",
+        "ip": "192.168.4.234",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 58,
-        "gateway_sub": "192.168.4"
+        "cpu": 87,
+        "memory": 23,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.234)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_182",
-        "ip": "192.168.4.182",
+        "name": "Machine_41",
+        "ip": "192.168.4.41",
         "type": "Desktop/PC",
         "status": "Online",
-        "latency": 1,
+        "latency": 3,
         "packet_loss": 0,
-        "cpu": 77,
-        "memory": 27,
-        "gateway_sub": "192.168.4"
+        "cpu": 95,
+        "memory": 43,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.41)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_121",
-        "ip": "192.168.4.121",
+        "name": "Machine_210",
+        "ip": "192.168.4.210",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
         "cpu": 90,
         "memory": 47,
-        "gateway_sub": "192.168.4"
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.210)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_76",
-        "ip": "192.168.4.76",
+        "name": "Machine_163",
+        "ip": "192.168.4.163",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
+        "cpu": 29,
+        "memory": 33,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.163)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_11",
+        "ip": "192.168.4.11",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 45,
+        "memory": 68,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.11)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_24",
+        "ip": "192.168.4.24",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 15,
+        "memory": 29,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.24)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_154",
+        "ip": "192.168.4.154",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 62,
         "memory": 72,
-        "gateway_sub": "192.168.4"
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.154)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_228",
-        "ip": "192.168.4.228",
+        "name": "Machine_99",
+        "ip": "192.168.4.99",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 81,
-        "memory": 24,
-        "gateway_sub": "192.168.4"
+        "cpu": 5,
+        "memory": 64,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.99)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_4",
-        "ip": "192.168.4.4",
+        "name": "Machine_200",
+        "ip": "192.168.4.200",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 42,
-        "gateway_sub": "192.168.4"
+        "cpu": 64,
+        "memory": 43,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.200)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_60",
-        "ip": "192.168.4.60",
+        "name": "Machine_141",
+        "ip": "192.168.4.141",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 58,
-        "gateway_sub": "192.168.4"
+        "cpu": 40,
+        "memory": 70,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.141)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_55",
-        "ip": "192.168.4.55",
+        "name": "Machine_62",
+        "ip": "192.168.4.62",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 88,
-        "gateway_sub": "192.168.4"
+        "cpu": 43,
+        "memory": 45,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.62)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_70",
-        "ip": "192.168.4.70",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 59,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_111",
-        "ip": "192.168.4.111",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 86,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_94",
-        "ip": "192.168.4.94",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 78,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_92",
-        "ip": "192.168.4.92",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 88,
-        "memory": 22,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_96",
-        "ip": "192.168.4.96",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 89,
-        "memory": 22,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_208",
-        "ip": "192.168.4.208",
+        "name": "Machine_134",
+        "ip": "192.168.4.134",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
         "cpu": 92,
-        "memory": 42,
-        "gateway_sub": "192.168.4"
+        "memory": 74,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.134)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_6",
+        "name": "Machine_252",
+        "ip": "192.168.4.252",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 79,
+        "memory": 22,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.252)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_108",
+        "ip": "192.168.4.108",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 53,
+        "memory": 72,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.108)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_243",
+        "ip": "192.168.4.243",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 87,
+        "memory": 22,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.243)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_215",
+        "ip": "192.168.4.215",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 95,
+        "memory": 74,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.215)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_122",
+        "ip": "192.168.4.122",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 3,
+        "packet_loss": 0,
+        "cpu": 25,
+        "memory": 23,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.122)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_247",
+        "ip": "192.168.4.247",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 75,
+        "memory": 84,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.247)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_6",
         "ip": "192.168.4.6",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
         "cpu": 95,
-        "memory": 80,
-        "gateway_sub": "192.168.4"
+        "memory": 30,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.6)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_241",
-        "ip": "192.168.4.241",
+        "name": "Machine_217",
+        "ip": "192.168.4.217",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
+        "cpu": 71,
+        "memory": 34,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.217)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_206",
+        "ip": "192.168.4.206",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 65,
+        "memory": 54,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.206)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_221",
+        "ip": "192.168.4.221",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 41,
+        "memory": 86,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.221)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_10",
+        "ip": "192.168.4.10",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 10,
+        "packet_loss": 0,
+        "cpu": 25,
         "memory": 33,
-        "gateway_sub": "192.168.4"
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.10)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_244",
-        "ip": "192.168.4.244",
+        "name": "Machine_79",
+        "ip": "192.168.4.79",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 90,
-        "memory": 27,
-        "gateway_sub": "192.168.4"
+        "cpu": 5,
+        "memory": 63,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.79)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_45",
-        "ip": "192.168.4.45",
+        "name": "Machine_93",
+        "ip": "192.168.4.93",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 25,
-        "gateway_sub": "192.168.4"
+        "cpu": 37,
+        "memory": 89,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.93)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_141",
-        "ip": "192.168.4.141",
+        "name": "Machine_55",
+        "ip": "192.168.4.55",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 72,
+        "memory": 84,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.55)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_47",
+        "ip": "192.168.4.47",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 17,
+        "memory": 80,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.47)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_66",
+        "ip": "192.168.4.66",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
         "cpu": 95,
         "memory": 40,
-        "gateway_sub": "192.168.4"
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.66)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_84",
-        "ip": "192.168.4.84",
+        "name": "Machine_131",
+        "ip": "192.168.4.131",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
         "cpu": 95,
-        "memory": 66,
-        "gateway_sub": "192.168.4"
+        "memory": 35,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.131)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_237",
-        "ip": "192.168.4.237",
+        "name": "Machine_88",
+        "ip": "192.168.4.88",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 75,
+        "memory": 46,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.88)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_64",
+        "ip": "192.168.4.64",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 66,
+        "memory": 31,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.64)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_76",
+        "ip": "192.168.4.76",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 35,
+        "memory": 53,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.76)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_77",
+        "ip": "192.168.4.77",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 4,
+        "packet_loss": 0,
+        "cpu": 43,
+        "memory": 20,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.77)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_145",
+        "ip": "192.168.4.145",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 6,
+        "packet_loss": 0,
+        "cpu": 9,
+        "memory": 20,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.145)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_246",
+        "ip": "192.168.4.246",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 5,
+        "memory": 23,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.246)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_51",
+        "ip": "192.168.4.51",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 46,
+        "memory": 51,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.51)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_4",
+        "ip": "192.168.4.4",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 43,
+        "memory": 83,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.4)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_45",
+        "ip": "192.168.4.45",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 17,
+        "memory": 76,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.45)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_162",
+        "ip": "192.168.4.162",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 2,
+        "packet_loss": 0,
+        "cpu": 20,
+        "memory": 37,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.162)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_7",
+        "ip": "192.168.4.7",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 61,
+        "memory": 77,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.7)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_117",
+        "ip": "192.168.4.117",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 69,
+        "memory": 76,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.117)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_128",
+        "ip": "192.168.4.128",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 22,
+        "memory": 20,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.128)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_127",
+        "ip": "192.168.4.127",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
         "cpu": 82,
-        "memory": 29,
-        "gateway_sub": "192.168.4"
+        "memory": 45,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.127)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_163",
-        "ip": "192.168.4.163",
+        "name": "Machine_255",
+        "ip": "192.168.4.255",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 7,
+        "cpu": 24,
+        "memory": 31,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.255)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_19",
+        "ip": "192.168.4.19",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 87,
+        "memory": 58,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.19)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_29",
+        "ip": "192.168.4.29",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 92,
+        "memory": 23,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.29)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_52",
+        "ip": "192.168.4.52",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 71,
+        "memory": 59,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.52)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_121",
+        "ip": "192.168.4.121",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 95,
+        "memory": 27,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.121)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_44",
+        "ip": "192.168.4.44",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 2,
+        "packet_loss": 0,
+        "cpu": 49,
+        "memory": 76,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.44)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_100",
+        "ip": "192.168.4.100",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 47,
+        "memory": 32,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.100)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_96",
+        "ip": "192.168.4.96",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 72,
+        "memory": 63,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.96)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_39",
+        "ip": "192.168.4.39",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 3,
+        "packet_loss": 0,
+        "cpu": 92,
+        "memory": 64,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.39)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_17",
+        "ip": "192.168.4.17",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 90,
+        "memory": 56,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.17)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_92",
+        "ip": "192.168.4.92",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 74,
+        "memory": 84,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.92)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_137",
+        "ip": "192.168.4.137",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 43,
+        "memory": 28,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.137)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_5",
+        "ip": "192.168.4.5",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 10,
+        "memory": 30,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.5)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_9",
+        "ip": "192.168.4.9",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 7,
+        "packet_loss": 0,
+        "cpu": 83,
+        "memory": 64,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.9)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_148",
+        "ip": "192.168.4.148",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 50,
+        "memory": 30,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.148)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_242",
+        "ip": "192.168.4.242",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 29,
+        "memory": 67,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.242)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_125",
+        "ip": "192.168.4.125",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 14,
+        "packet_loss": 0,
+        "cpu": 59,
+        "memory": 36,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.125)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_68",
+        "ip": "192.168.4.68",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 14,
+        "packet_loss": 0,
+        "cpu": 50,
+        "memory": 63,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.68)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_245",
+        "ip": "192.168.4.245",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 53,
+        "memory": 28,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.245)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_14",
+        "ip": "192.168.4.14",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 49,
+        "memory": 28,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.14)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_16",
+        "ip": "192.168.4.16",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 95,
+        "memory": 39,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.16)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_80",
+        "ip": "192.168.4.80",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 84,
+        "memory": 90,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.80)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_123",
+        "ip": "192.168.4.123",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 24,
+        "memory": 73,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.123)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_251",
+        "ip": "192.168.4.251",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 82,
+        "memory": 48,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.251)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Gateway_1",
+        "ip": "192.168.4.1",
+        "type": "Gateway",
+        "status": "Online",
+        "latency": 10,
+        "packet_loss": 0,
+        "cpu": 87,
+        "memory": 43,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.1)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_244",
+        "ip": "192.168.4.244",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 95,
+        "memory": 53,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.244)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_98",
+        "ip": "192.168.4.98",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 55,
+        "memory": 36,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.98)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_124",
+        "ip": "192.168.4.124",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 70,
         "memory": 20,
-        "gateway_sub": "192.168.4"
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.124)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_234",
-        "ip": "192.168.4.234",
+        "name": "Machine_103",
+        "ip": "192.168.4.103",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 86,
-        "memory": 62,
-        "gateway_sub": "192.168.4"
+        "cpu": 90,
+        "memory": 77,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.103)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_142",
-        "ip": "192.168.4.142",
+        "name": "Machine_182",
+        "ip": "192.168.4.182",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 85,
+        "memory": 34,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.182)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_237",
+        "ip": "192.168.4.237",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 5,
+        "packet_loss": 0,
+        "cpu": 90,
+        "memory": 37,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.237)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_37",
+        "ip": "192.168.4.37",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 87,
+        "memory": 90,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.37)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_32",
+        "ip": "192.168.4.32",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 61,
+        "memory": 31,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.32)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_230",
+        "ip": "192.168.4.230",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 7,
+        "packet_loss": 0,
+        "cpu": 95,
+        "memory": 76,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.230)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_48",
+        "ip": "192.168.4.48",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 51,
+        "memory": 49,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.48)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_199",
+        "ip": "192.168.4.199",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.199)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_149",
+        "ip": "192.168.4.149",
         "type": "Desktop/PC",
         "status": "Offline",
         "latency": 0,
@@ -484,949 +1899,542 @@
         "gateway_sub": "192.168.4"
     },
     {
-        "name": "PC_46",
-        "ip": "192.168.4.46",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 89,
-        "memory": 32,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_81",
-        "ip": "192.168.4.81",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 87,
-        "memory": 20,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_100",
-        "ip": "192.168.4.100",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 10,
-        "memory": 22,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_249",
-        "ip": "192.168.4.249",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 89,
-        "memory": 79,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_19",
-        "ip": "192.168.4.19",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 52,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_93",
-        "ip": "192.168.4.93",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 86,
-        "memory": 25,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_97",
-        "ip": "192.168.4.97",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 12,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 83,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_214",
-        "ip": "192.168.4.214",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 192,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 42,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_108",
-        "ip": "192.168.4.108",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 90,
-        "memory": 29,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_90",
-        "ip": "192.168.4.90",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 48,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_246",
-        "ip": "192.168.4.246",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 74,
-        "memory": 21,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_72",
-        "ip": "192.168.4.72",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 84,
-        "memory": 59,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_213",
-        "ip": "192.168.4.213",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 41,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_215",
-        "ip": "192.168.4.215",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 2,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 54,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_5",
-        "ip": "192.168.4.5",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 48,
-        "memory": 22,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_32",
-        "ip": "192.168.4.32",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 52,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_66",
-        "ip": "192.168.4.66",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 24,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_134",
-        "ip": "192.168.4.134",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 29,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_68",
-        "ip": "192.168.4.68",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 83,
-        "memory": 55,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_137",
-        "ip": "192.168.4.137",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 88,
-        "memory": 70,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_117",
-        "ip": "192.168.4.117",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 85,
-        "memory": 23,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_123",
-        "ip": "192.168.4.123",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 62,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_77",
-        "ip": "192.168.4.77",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 89,
-        "memory": 69,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_75",
-        "ip": "192.168.4.75",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 21,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_131",
-        "ip": "192.168.4.131",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 82,
-        "memory": 49,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "Gateway_1",
-        "ip": "192.168.4.1",
-        "type": "Gateway",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 52,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_39",
-        "ip": "192.168.4.39",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 89,
-        "memory": 56,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_48",
-        "ip": "192.168.4.48",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 46,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_133",
-        "ip": "192.168.4.133",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 63,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_125",
-        "ip": "192.168.4.125",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 65,
-        "memory": 23,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_80",
-        "ip": "192.168.4.80",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 29,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_88",
-        "ip": "192.168.4.88",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 50,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_17",
-        "ip": "192.168.4.17",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 74,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_10",
-        "ip": "192.168.4.10",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 94,
-        "memory": 69,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_126",
-        "ip": "192.168.4.126",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 24,
-        "memory": 21,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_211",
-        "ip": "192.168.4.211",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 81,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_243",
-        "ip": "192.168.4.243",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 85,
-        "memory": 77,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_44",
-        "ip": "192.168.4.44",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 89,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_148",
-        "ip": "192.168.4.148",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 88,
-        "memory": 65,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_205",
-        "ip": "192.168.4.205",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 70,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_216",
-        "ip": "192.168.4.216",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 48,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_64",
-        "ip": "192.168.4.64",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 82,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_9",
-        "ip": "192.168.4.9",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 38,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_122",
-        "ip": "192.168.4.122",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 79,
-        "memory": 79,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_245",
-        "ip": "192.168.4.245",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 84,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_255",
-        "ip": "192.168.4.255",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 60,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_103",
-        "ip": "192.168.4.103",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 87,
-        "memory": 88,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_143",
-        "ip": "192.168.4.143",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 89,
-        "memory": 77,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_33",
-        "ip": "192.168.4.33",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 77,
-        "memory": 22,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_50",
-        "ip": "192.168.4.50",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 88,
-        "memory": 47,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_14",
-        "ip": "192.168.4.14",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 88,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_139",
-        "ip": "192.168.4.139",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 38,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_98",
-        "ip": "192.168.4.98",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 90,
-        "memory": 55,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_36",
+        "name": "Machine_36",
         "ip": "192.168.4.36",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 82,
-        "memory": 57,
-        "gateway_sub": "192.168.4"
+        "cpu": 39,
+        "memory": 27,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.36)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_13",
-        "ip": "192.168.4.13",
+        "name": "Machine_84",
+        "ip": "192.168.4.84",
         "type": "Desktop/PC",
         "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 62,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_29",
-        "ip": "192.168.4.29",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
+        "latency": 2,
         "packet_loss": 0,
         "cpu": 89,
-        "memory": 68,
-        "gateway_sub": "192.168.4"
+        "memory": 74,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.84)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_251",
-        "ip": "192.168.4.251",
+        "name": "Machine_191",
+        "ip": "192.168.4.191",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 41,
-        "memory": 23,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_12",
-        "ip": "192.168.4.12",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 9,
-        "memory": 20,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_71",
-        "ip": "192.168.4.71",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 5,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 39,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_203",
-        "ip": "192.168.4.203",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 33,
-        "memory": 33,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_210",
-        "ip": "192.168.4.210",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 28,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_62",
-        "ip": "192.168.4.62",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 63,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_145",
-        "ip": "192.168.4.145",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 84,
-        "memory": 40,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_26",
-        "ip": "192.168.4.26",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
+        "cpu": 30,
         "memory": 56,
-        "gateway_sub": "192.168.4"
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.191)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_153",
-        "ip": "192.168.4.153",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 94,
-        "memory": 84,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_206",
-        "ip": "192.168.4.206",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 71,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_49",
-        "ip": "192.168.4.49",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 16,
-        "memory": 22,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_16",
-        "ip": "192.168.4.16",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 86,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_154",
-        "ip": "192.168.4.154",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 6,
-        "memory": 22,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_248",
-        "ip": "192.168.4.248",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 49,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_136",
-        "ip": "192.168.4.136",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 44,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_224",
-        "ip": "192.168.4.224",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 23,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_114",
-        "ip": "192.168.4.114",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 3,
-        "packet_loss": 0,
-        "cpu": 90,
-        "memory": 35,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_109",
+        "name": "Machine_109",
         "ip": "192.168.4.109",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 84,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_47",
-        "ip": "192.168.4.47",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 91,
-        "memory": 49,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_221",
-        "ip": "192.168.4.221",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
-        "memory": 66,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_217",
-        "ip": "192.168.4.217",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 94,
-        "memory": 70,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_230",
-        "ip": "192.168.4.230",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 93,
-        "memory": 23,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_24",
-        "ip": "192.168.4.24",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 92,
-        "memory": 38,
-        "gateway_sub": "192.168.4"
-    },
-    {
-        "name": "PC_127",
-        "ip": "192.168.4.127",
-        "type": "Desktop/PC",
-        "status": "Online",
-        "latency": 1,
-        "packet_loss": 0,
-        "cpu": 95,
+        "cpu": 53,
         "memory": 37,
-        "gateway_sub": "192.168.4"
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.109)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_110",
-        "ip": "192.168.4.110",
+        "name": "Machine_133",
+        "ip": "192.168.4.133",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 47,
-        "gateway_sub": "192.168.4"
+        "cpu": 75,
+        "memory": 76,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.133)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_247",
-        "ip": "192.168.4.247",
+        "name": "Machine_205",
+        "ip": "192.168.4.205",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
         "cpu": 91,
-        "memory": 81,
-        "gateway_sub": "192.168.4"
+        "memory": 88,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.205)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_52",
-        "ip": "192.168.4.52",
+        "name": "Machine_78",
+        "ip": "192.168.4.78",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
-        "memory": 62,
-        "gateway_sub": "192.168.4"
+        "cpu": 41,
+        "memory": 79,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.78)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_41",
-        "ip": "192.168.4.41",
+        "name": "Machine_81",
+        "ip": "192.168.4.81",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 95,
+        "cpu": 16,
+        "memory": 29,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.81)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_126",
+        "ip": "192.168.4.126",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 35,
+        "memory": 22,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.126)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_136",
+        "ip": "192.168.4.136",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 83,
         "memory": 34,
-        "gateway_sub": "192.168.4"
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.136)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_124",
-        "ip": "192.168.4.124",
+        "name": "Machine_70",
+        "ip": "192.168.4.70",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 91,
-        "memory": 51,
-        "gateway_sub": "192.168.4"
+        "cpu": 52,
+        "memory": 34,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.70)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
     },
     {
-        "name": "PC_227",
-        "ip": "192.168.4.227",
+        "name": "Machine_18",
+        "ip": "192.168.4.18",
         "type": "Desktop/PC",
         "status": "Online",
         "latency": 1,
         "packet_loss": 0,
-        "cpu": 81,
-        "memory": 57,
+        "cpu": 83,
+        "memory": 48,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.18)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_249",
+        "ip": "192.168.4.249",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 79,
+        "memory": 56,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.249)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_211",
+        "ip": "192.168.4.211",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 54,
+        "memory": 69,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.211)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_241",
+        "ip": "192.168.4.241",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 71,
+        "memory": 24,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.241)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_60",
+        "ip": "192.168.4.60",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 73,
+        "memory": 22,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.60)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_72",
+        "ip": "192.168.4.72",
+        "type": "Desktop/PC",
+        "status": "Online",
+        "latency": 1,
+        "packet_loss": 0,
+        "cpu": 90,
+        "memory": 41,
+        "gateway_sub": "192.168.4",
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.72)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        }
+    },
+    {
+        "name": "Machine_104",
+        "ip": "192.168.4.104",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_33",
+        "ip": "192.168.4.33",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.33)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_91",
+        "ip": "192.168.4.91",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_87",
+        "ip": "192.168.4.87",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_102",
+        "ip": "192.168.4.102",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_118",
+        "ip": "192.168.4.118",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_106",
+        "ip": "192.168.4.106",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_142",
+        "ip": "192.168.4.142",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Network Node (192.168.4.142)",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD",
+            "status": "unreachable"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_105",
+        "ip": "192.168.4.105",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_115",
+        "ip": "192.168.4.115",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_95",
+        "ip": "192.168.4.95",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_101",
+        "ip": "192.168.4.101",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_120",
+        "ip": "192.168.4.120",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
+        "gateway_sub": "192.168.4"
+    },
+    {
+        "name": "Machine_107",
+        "ip": "192.168.4.107",
+        "type": "Desktop/PC",
+        "status": "Offline",
+        "latency": 0,
+        "packet_loss": 100,
+        "cpu": 0,
+        "memory": 0,
+        "hardware": {
+            "cpu_model": "Enterprise Remote CPU",
+            "cpu_cores": 4,
+            "os_info": "Windows / Linux Host",
+            "ram_total": "8 GB / 16 GB",
+            "storage_info": "Standard SSD / HDD"
+        },
         "gateway_sub": "192.168.4"
     }
 ]
