@@ -1,0 +1,10 @@
+{
+    "services": [
+        "nginx",
+        "ssh",
+        "apache2",
+        "192.168.4.89"
+    ],
+    "telegram_bot_token": "",
+    "telegram_chat_id": ""
+}
